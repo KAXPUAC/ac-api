@@ -1,0 +1,51 @@
+[project]
+name = "ac-api"
+version = "0.1.0"
+description = "Backend API-First para Iglesia Amistad Cristiana (Pastoreando la Grey de Dios — Guatemala)."
+readme = "README.md"
+authors = [
+    { name = "KAXPUAC", email = "kevinjuarez@galileo.edu" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "boto3>=1.44.12",
+    "fastapi[standard]>=0.165.0",
+    "httpx>=0.29.0",
+    "pydantic-settings>=2.16.3",
+    "python-jose[cryptography]>=3.5.0",
+    "sqlalchemy[asyncio]>=2.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+indent-width = 4
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "BLE", "RUF"]
+
+[tool.ruff.format]
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+ignore_missing_imports = true
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
